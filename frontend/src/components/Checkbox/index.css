@@ -1,0 +1,24 @@
+.app-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.app-checkbox > span {
+    user-select: none;
+}
+
+.app-checkbox input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.app-checkbox input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

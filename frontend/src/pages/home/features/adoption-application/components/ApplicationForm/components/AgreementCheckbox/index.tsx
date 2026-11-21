@@ -1,6 +1,6 @@
 import "./index.css";
 
-import type { ChangeEvent } from "react";
+import Checkbox from "../../../../../../../../components/Checkbox";
 
 type AgreementCheckboxProps = {
     checked: boolean;
@@ -11,16 +11,13 @@ export default function AgreementCheckbox({
     checked,
     onChange,
 }: AgreementCheckboxProps) {
-    function handleChange(event: ChangeEvent<HTMLInputElement>) {
-        onChange(event.target.checked);
-    }
-
     return (
-        <label className="adoption-application-agreement">
-            <input type="checkbox" checked={checked} onChange={handleChange} />
-            <span>
-                Confirmo que todos da casa estão de acordo com a adoção.
-            </span>
-        </label>
+        <Checkbox
+            className="adoption-application-agreement"
+            checked={checked}
+            onChange={onChange}
+        >
+            Confirmo que todos da casa estão de acordo com a adoção.
+        </Checkbox>
     );
 }
