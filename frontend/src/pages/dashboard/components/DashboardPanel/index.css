@@ -1,0 +1,29 @@
+.dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background-color: var(--color-bg-surface);
+    box-shadow: 0 5px 15px var(--dashboard-color-shadow);
+}
+
+.dashboard-panel-heading {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+}
+
+.dashboard-panel-heading h2 {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.dashboard-panel-heading p {
+    margin-top: 4px;
+    color: var(--dashboard-color-muted);
+    font-size: 12px;
+}

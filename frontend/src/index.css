@@ -42,6 +42,21 @@
     --adoption-color-step-line: #dde1dc;
     --adoption-color-text-muted: #858780;
     --adoption-color-text-soft: #a5a79f;
+
+    --dashboard-color-page: #fbfcfa;
+    --dashboard-color-soft: #f5f6f3;
+    --dashboard-color-nav-active: #edf8f3;
+    --dashboard-color-table-heading: #fafaf8;
+    --dashboard-color-row-border: #efefeb;
+    --dashboard-color-muted: #92958f;
+    --dashboard-color-faint: #b0b2ac;
+    --dashboard-color-shadow: rgb(28 25 23 / 4%);
+    --dashboard-color-mint: #eaf7f1;
+    --dashboard-color-gold: #fff6dc;
+    --dashboard-color-blue: #edf3fd;
+    --dashboard-color-blue-text: #7898ba;
+    --dashboard-color-danger: #e66c6c;
+    --dashboard-color-danger-hover: #d95b5b;
 }
 
 * {

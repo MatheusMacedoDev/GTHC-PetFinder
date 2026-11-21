@@ -23,6 +23,7 @@ import {
     X,
 } from "lucide-react";
 
+import Button from "../../../../components/Button";
 import type { Pet } from "../../../../entities/pet/model";
 
 const personalityIcons = [Heart, Sparkles, Users, Baby];
@@ -217,10 +218,15 @@ export default function PetDetails({
                             <HandHeart size={16} />A adoção é responsável e
                             inclui uma conversa com o abrigo.
                         </p>
-                        <button type="button" onClick={() => onAdopt(pet)}>
+                        <Button
+                            variant="primary"
+                            size="md"
+                            fullWidth
+                            onClick={() => onAdopt(pet)}
+                        >
                             <Heart size={15} />
                             Quero Adotar
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </section>

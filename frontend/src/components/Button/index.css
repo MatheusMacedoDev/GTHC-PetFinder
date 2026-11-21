@@ -1,0 +1,73 @@
+.app-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.app-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.app-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.app-button-sm {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.app-button-md {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.app-button-lg {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+}
+
+.app-button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverted);
+}
+
+.app-button-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.app-button-secondary {
+    border-color: var(--color-border);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+}
+
+.app-button-secondary:hover:not(:disabled) {
+    background-color: var(--color-neutral);
+}
+
+.app-button-danger {
+    background-color: var(--dashboard-color-danger);
+    color: var(--color-text-inverted);
+}
+
+.app-button-danger:hover:not(:disabled) {
+    background-color: var(--dashboard-color-danger-hover);
+}
+
+.app-button-full {
+    width: 100%;
+}

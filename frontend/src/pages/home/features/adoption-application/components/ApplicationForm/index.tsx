@@ -3,6 +3,7 @@ import "./index.css";
 import { useState, type SubmitEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import Button from "../../../../../../components/Button";
 import { applicationStages, initialApplicationValues } from "../../data";
 import type { ApplicationFormValues } from "../../types";
 import HomeRoutineStage from "./stages/HomeRoutineStage";
@@ -91,27 +92,27 @@ export default function ApplicationForm({
 
             <div className="adoption-application-footer">
                 {currentStage > 1 && (
-                    <button
-                        className="adoption-application-back"
-                        type="button"
+                    <Button
+                        variant="secondary"
+                        size="md"
                         onClick={onBack}
                     >
                         <ArrowLeft size={14} />
                         Voltar
-                    </button>
+                    </Button>
                 )}
                 <span className="adoption-application-autosave">
                     Salvo automaticamente
                 </span>
-                <button
-                    className="adoption-application-continue"
-                    type="button"
+                <Button
+                    variant="primary"
+                    size="md"
                     disabled={!isCurrentStageValid}
                     onClick={handlePrimaryAction}
                 >
                     {isLastStage ? "Enviar" : "Continuar"}
                     <ArrowRight size={14} />
-                </button>
+                </Button>
             </div>
         </form>
     );

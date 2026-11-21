@@ -1,0 +1,116 @@
+.dashboard-table-wrap {
+    overflow-x: auto;
+}
+
+.dashboard-pets-panel table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.dashboard-pets-panel th {
+    height: 40px;
+    padding: 0 14px;
+    background-color: var(--dashboard-color-table-heading);
+    color: var(--dashboard-color-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.dashboard-pets-panel th:nth-child(1) {
+    width: 20%;
+}
+
+.dashboard-pets-panel th:nth-child(2) {
+    width: 13%;
+}
+
+.dashboard-pets-panel th:nth-child(3) {
+    width: 12%;
+}
+
+.dashboard-pets-panel th:nth-child(4) {
+    width: 13%;
+}
+
+.dashboard-pets-panel th:nth-child(5) {
+    width: 18%;
+}
+
+.dashboard-pets-panel th:nth-child(6) {
+    width: 24%;
+}
+
+.dashboard-pets-panel td {
+    height: 68px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--dashboard-color-row-border);
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.dashboard-pet-cell {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-pet-cell > img {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.dashboard-pet-cell strong {
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-status {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-status.available {
+    background-color: var(--dashboard-color-mint);
+    color: var(--color-primary-hover);
+}
+
+.dashboard-status.process {
+    background-color: var(--dashboard-color-gold);
+    color: var(--color-text-secundary);
+}
+
+.dashboard-status.adopted {
+    background-color: var(--dashboard-color-blue);
+    color: var(--dashboard-color-blue-text);
+}
+
+.dashboard-pet-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.dashboard-pet-actions .dashboard-edit {
+    color: var(--color-primary-hover);
+}
+
+.dashboard-pet-actions .dashboard-delete {
+    color: var(--dashboard-color-danger);
+}
