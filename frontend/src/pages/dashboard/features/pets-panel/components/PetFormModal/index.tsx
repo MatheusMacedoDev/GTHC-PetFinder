@@ -9,10 +9,12 @@ import Modal from "../../../../../../components/Modal";
 import Textarea from "../../../../../../components/Textarea";
 
 import type {
+    DashboardPet,
     DashboardPetInput,
     PetSex,
     PetSize,
     PetSpecies,
+    PetStatus,
 } from "../../types";
 
 type PetFormValues = {
@@ -22,6 +24,7 @@ type PetFormValues = {
     animalSize: PetSize;
     description: string;
     photoUrl: string;
+    status: PetStatus;
     sex: PetSex;
     breed: string;
     petCity: string;
@@ -39,6 +42,7 @@ const initialPetFormValues: PetFormValues = {
     animalSize: "MEDIUM",
     description: "",
     photoUrl: "",
+    status: "AVAILABLE",
     sex: "FEMALE",
     breed: "",
     petCity: "",
@@ -48,6 +52,28 @@ const initialPetFormValues: PetFormValues = {
     isDewormed: false,
     isMicrochipped: false,
 };
+
+function getInitialValues(pet?: DashboardPet): PetFormValues {
+    if (!pet) return initialPetFormValues;
+
+    return {
+        name: pet.name,
+        species: pet.species,
+        birthDate: pet.birthDate,
+        animalSize: pet.animalSize,
+        description: pet.description,
+        photoUrl: pet.photoUrls[0] ?? "",
+        status: pet.status,
+        sex: pet.sex,
+        breed: pet.breed,
+        petCity: pet.petCity,
+        petState: pet.petState,
+        isVaccinated: pet.isVaccinated,
+        isNeutered: pet.isNeutered,
+        isDewormed: pet.isDewormed,
+        isMicrochipped: pet.isMicrochipped,
+    };
+}
 
 function getValidationErrors(values: PetFormValues) {
     const errors: string[] = [];
@@ -100,12 +126,20 @@ function getValidationErrors(values: PetFormValues) {
 }
 
 type PetFormModalProps = {
+    mode: "create" | "edit";
+    pet?: DashboardPet;
     onClose: () => void;
-    onCreate: (pet: DashboardPetInput) => void;
+    onSubmit?: (pet: DashboardPetInput) => void;
 };
 
-export default function PetFormModal({ onClose, onCreate }: PetFormModalProps) {
-    const [values, setValues] = useState(initialPetFormValues);
+export default function PetFormModal({
+    mode,
+    pet,
+    onClose,
+    onSubmit,
+}: PetFormModalProps) {
+    const isEditing = mode === "edit";
+    const [values, setValues] = useState(() => getInitialValues(pet));
     const validationErrors = getValidationErrors(values);
     const validationMessage = validationErrors[0] ?? null;
     const isValid = validationErrors.length === 0;
@@ -126,14 +160,14 @@ export default function PetFormModal({ onClose, onCreate }: PetFormModalProps) {
 
         if (!isValid) return;
 
-        onCreate({
+        onSubmit?.({
             name: values.name.trim(),
             species: values.species,
             birthDate: values.birthDate,
             animalSize: values.animalSize,
             description: values.description.trim(),
             photoUrls: [values.photoUrl.trim()],
-            status: "AVAILABLE",
+            status: isEditing ? values.status : "AVAILABLE",
             sex: values.sex,
             breed: values.breed.trim(),
             petCity: values.petCity.trim(),
@@ -151,8 +185,12 @@ export default function PetFormModal({ onClose, onCreate }: PetFormModalProps) {
             <div className="pet-form-content">
                 <header className="pet-form-heading">
                     <div>
-                        <h2>Cadastrar pet</h2>
-                        <p>Adicione um novo pet ao abrigo.</p>
+                        <h2>{isEditing ? "Editar pet" : "Cadastrar pet"}</h2>
+                        <p>
+                            {isEditing
+                                ? "Atualize os dados do pet."
+                                : "Adicione um novo pet ao abrigo."}
+                        </p>
                     </div>
                     <button
                         className="pet-form-close"
@@ -313,6 +351,29 @@ export default function PetFormModal({ onClose, onCreate }: PetFormModalProps) {
                             </div>
                         </fieldset>
 
+                        {isEditing && (
+                            <label className="pet-form-field">
+                                <span>Status</span>
+                                <select
+                                    value={values.status}
+                                    onChange={(event) =>
+                                        updateField(
+                                            "status",
+                                            event.target.value as PetStatus,
+                                        )
+                                    }
+                                >
+                                    <option value="AVAILABLE">
+                                        Disponível
+                                    </option>
+                                    <option value="IN_PROGRESS">
+                                        Em processo
+                                    </option>
+                                    <option value="ADOPTED">Adotado</option>
+                                </select>
+                            </label>
+                        )}
+
                         <label className="pet-form-field pet-form-field-full">
                             <span>Foto (URL)</span>
                             <input
@@ -355,7 +416,7 @@ export default function PetFormModal({ onClose, onCreate }: PetFormModalProps) {
                             type="submit"
                             disabled={!isValid}
                         >
-                            Cadastrar pet
+                            {isEditing ? "Salvar alterações" : "Cadastrar pet"}
                         </Button>
                     </div>
                 </form>

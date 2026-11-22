@@ -9,12 +9,7 @@ import PetFormModal from "./components/PetFormModal";
 
 import { pets } from "./data";
 
-import type {
-    DashboardPetInput,
-    PetSize,
-    PetSpecies,
-    PetStatus,
-} from "./types";
+import type { DashboardPet, PetSize, PetSpecies, PetStatus } from "./types";
 
 const speciesLabels: Record<PetSpecies, string> = {
     DOG: "Cão",
@@ -33,6 +28,11 @@ const statusMeta: Record<PetStatus, { label: string; tone: string }> = {
     IN_PROGRESS: { label: "Em processo", tone: "process" },
     ADOPTED: { label: "Adotado", tone: "adopted" },
 };
+
+type PetModalState =
+    | { mode: "create" }
+    | { mode: "edit"; pet: DashboardPet }
+    | null;
 
 function getAgeLabel(birthDate: string) {
     const [year, month, day] = birthDate.split("-").map(Number);
@@ -60,15 +60,16 @@ function getAgeLabel(birthDate: string) {
 }
 
 export default function PetsPanel() {
-    const [petList, setPetList] = useState(pets);
-    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-    const closeCreateModal = useCallback(() => setIsCreateModalOpen(false), []);
+    const [petModal, setPetModal] = useState<PetModalState>(null);
+    const closePetModal = useCallback(() => setPetModal(null), []);
 
     function openCreateModal() {
-        setIsCreateModalOpen(true);
+        setPetModal({ mode: "create" });
     }
 
-    function handleCreatePet(pet: DashboardPetInput) {}
+    function openEditModal(pet: DashboardPet) {
+        setPetModal({ mode: "edit", pet });
+    }
 
     return (
         <>
@@ -100,7 +101,7 @@ export default function PetsPanel() {
                             </tr>
                         </thead>
                         <tbody>
-                            {petList.map((pet) => {
+                            {pets.map((pet) => {
                                 const photo = pet.photoUrls[0];
                                 const status = statusMeta[pet.status];
 
@@ -133,6 +134,9 @@ export default function PetsPanel() {
                                                     className="dashboard-edit"
                                                     variant="secondary"
                                                     size="sm"
+                                                    onClick={() =>
+                                                        openEditModal(pet)
+                                                    }
                                                 >
                                                     Editar
                                                 </Button>
@@ -153,10 +157,16 @@ export default function PetsPanel() {
                 </div>
             </DashboardPanel>
 
-            {isCreateModalOpen && (
+            {petModal && (
                 <PetFormModal
-                    onClose={closeCreateModal}
-                    onCreate={handleCreatePet}
+                    key={
+                        petModal.mode === "edit"
+                            ? `edit-${petModal.pet.id}`
+                            : "create"
+                    }
+                    mode={petModal.mode}
+                    pet={petModal.mode === "edit" ? petModal.pet : undefined}
+                    onClose={closePetModal}
                 />
             )}
         </>

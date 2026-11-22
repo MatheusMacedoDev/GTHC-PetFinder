@@ -1,9 +1,20 @@
+.app-modal.pet-form-modal {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
 .pet-form-content {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
     padding: 24px;
 }
 
 .pet-form-heading {
     display: flex;
+    flex-shrink: 0;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
@@ -46,13 +57,20 @@
 }
 
 .pet-form {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
     margin-top: 24px;
 }
 
 .pet-form-grid {
     display: grid;
+    min-height: 0;
+    flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    overflow-y: auto;
 }
 
 .pet-form-field {
@@ -121,6 +139,7 @@
 }
 
 .pet-form-validation {
+    flex-shrink: 0;
     margin-top: 16px;
     color: #dc5a5a;
     font-size: 11px;
@@ -129,6 +148,7 @@
 
 .pet-form-footer {
     display: flex;
+    flex-shrink: 0;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 24px;
