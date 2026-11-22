@@ -1,5 +1,6 @@
 import "./index.css";
 import { Heart, PawPrint } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Header() {
     return (
@@ -25,7 +26,9 @@ export default function Header() {
                 <button className="favorite-button">
                     <Heart size={18} />
                 </button>
-                <button className="login-button">Entrar</button>
+                <Link className="login-button" to="/login">
+                    Entrar
+                </Link>
             </div>
         </header>
     );

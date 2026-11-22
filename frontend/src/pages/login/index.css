@@ -1,0 +1,62 @@
+.login-heading {
+    margin-top: 36px;
+}
+
+.login-heading h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.15;
+}
+
+.login-heading p {
+    margin-top: 8px;
+    color: var(--color-text-tertiary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.login-validation {
+    color: #dc5a5a;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.login-footer {
+    margin-top: 22px;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-footer a {
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+.login-footer a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .login-heading {
+        margin-top: 28px;
+    }
+
+    .login-heading h1 {
+        font-size: 28px;
+    }
+}

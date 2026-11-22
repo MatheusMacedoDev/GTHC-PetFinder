@@ -1,0 +1,50 @@
+.auth-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.auth-field-label {
+    color: var(--color-text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.auth-field-control {
+    display: flex;
+    height: 46px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-placeholder);
+}
+
+.auth-field-control svg {
+    flex-shrink: 0;
+}
+
+.auth-field-control:focus-within {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    color: var(--color-primary-hover);
+}
+
+.auth-field-control input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 13px;
+}
+
+.auth-field-control input::placeholder {
+    color: var(--color-text-placeholder);
+}

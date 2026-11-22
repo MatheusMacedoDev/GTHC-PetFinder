@@ -1,0 +1,62 @@
+.register-heading {
+    margin-top: 36px;
+}
+
+.register-heading h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.15;
+}
+
+.register-heading p {
+    margin-top: 8px;
+    color: var(--color-text-tertiary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.register-validation {
+    color: #dc5a5a;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.register-footer {
+    margin-top: 22px;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.register-footer a {
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+.register-footer a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .register-heading {
+        margin-top: 28px;
+    }
+
+    .register-heading h1 {
+        font-size: 28px;
+    }
+}

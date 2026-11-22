@@ -1,0 +1,100 @@
+.register-role-fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.register-role-fieldset legend {
+    padding: 0;
+    color: var(--color-text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.register-role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 9px;
+}
+
+.register-role-option {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.register-role-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.register-role-card {
+    display: flex;
+    min-height: 78px;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background-color: var(--color-bg-surface);
+}
+
+.register-role-option:hover .register-role-card {
+    border-color: var(--color-primary);
+}
+
+.register-role-option input:checked + .register-role-card {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-banner);
+}
+
+.register-role-option input:focus-visible + .register-role-card {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.register-role-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background-color: var(--color-neutral);
+    color: var(--color-primary-hover);
+}
+
+.register-role-option input:checked + .register-role-card .register-role-icon {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverted);
+}
+
+.register-role-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.register-role-copy strong {
+    color: var(--color-text-primary);
+    font-size: 13px;
+    line-height: 1.25;
+}
+
+.register-role-copy small {
+    color: var(--color-text-tertiary);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+    .register-role-options {
+        grid-template-columns: 1fr;
+    }
+}
