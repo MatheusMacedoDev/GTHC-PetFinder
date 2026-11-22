@@ -19,4 +19,10 @@ export type DashboardPet = {
     breed: string;
     petCity: string;
     petState: string;
+    isVaccinated: boolean;
+    isNeutered: boolean;
+    isDewormed: boolean;
+    isMicrochipped: boolean;
 };
+
+export type DashboardPetInput = Omit<DashboardPet, "id">;

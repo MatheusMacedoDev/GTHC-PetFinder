@@ -1,0 +1,163 @@
+.pet-form-content {
+    padding: 24px;
+}
+
+.pet-form-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pet-form-heading h2 {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+}
+
+.pet-form-heading p {
+    margin-top: 8px;
+    color: var(--dashboard-color-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pet-form-close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--dashboard-color-soft);
+    color: var(--dashboard-color-muted);
+    cursor: pointer;
+}
+
+.pet-form-close:hover {
+    background-color: var(--color-neutral);
+}
+
+.pet-form-close:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.pet-form {
+    margin-top: 24px;
+}
+
+.pet-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pet-form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pet-form-field > span {
+    color: var(--color-text-primary);
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.pet-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.pet-form-field input,
+.pet-form-field select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.pet-form-field input:focus-visible,
+.pet-form-field select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 0;
+}
+
+.pet-form-field input::placeholder {
+    color: var(--color-text-placeholder);
+}
+
+.pet-form-health {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pet-form-health legend {
+    padding: 0;
+    color: var(--color-text-primary);
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.pet-form-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 8px;
+    color: var(--color-text-primary);
+    font-size: 12px;
+}
+
+.pet-form-validation {
+    margin-top: 16px;
+    color: #dc5a5a;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.pet-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+    .pet-form-content {
+        padding: 20px;
+    }
+
+    .pet-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-form-field-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .pet-form-content {
+        padding: 16px;
+    }
+
+    .pet-form-heading h2 {
+        font-size: 28px;
+    }
+
+    .pet-form-checkboxes {
+        grid-template-columns: 1fr;
+    }
+}

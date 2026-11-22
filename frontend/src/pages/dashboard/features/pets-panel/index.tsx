@@ -1,11 +1,20 @@
 import "./index.css";
 
+import { useCallback, useState } from "react";
 import { Plus } from "lucide-react";
 
 import Button from "../../../../components/Button";
 import DashboardPanel from "../../components/DashboardPanel";
+import PetFormModal from "./components/PetFormModal";
+
 import { pets } from "./data";
-import type { PetSize, PetSpecies, PetStatus } from "./types";
+
+import type {
+    DashboardPetInput,
+    PetSize,
+    PetSpecies,
+    PetStatus,
+} from "./types";
 
 const speciesLabels: Record<PetSpecies, string> = {
     DOG: "Cão",
@@ -46,86 +55,110 @@ function getAgeLabel(birthDate: string) {
     if (months < 12) return `${months} ${months === 1 ? "mês" : "meses"}`;
 
     const years = Math.floor(months / 12);
+
     return `${years} ${years === 1 ? "ano" : "anos"}`;
 }
 
 export default function PetsPanel() {
-    return (
-        <DashboardPanel
-            className="dashboard-pets-panel"
-            title="Meus pets"
-            description="Pets cadastrados no abrigo."
-            action={
-                <Button variant="primary" size="md">
-                    <Plus size={16} />
-                    Cadastrar pet
-                </Button>
-            }
-        >
-            <div className="dashboard-table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Pet</th>
-                            <th>Espécie</th>
-                            <th>Idade</th>
-                            <th>Porte</th>
-                            <th>Status</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {pets.map((pet) => {
-                            const photo = pet.photoUrls[0];
-                            const status = statusMeta[pet.status];
+    const [petList, setPetList] = useState(pets);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const closeCreateModal = useCallback(() => setIsCreateModalOpen(false), []);
 
-                            return (
-                                <tr key={pet.id}>
-                                    <td>
-                                        <div className="dashboard-pet-cell">
-                                            {photo && (
-                                                <img
-                                                    src={photo}
-                                                    alt={`Foto de ${pet.name}`}
-                                                />
-                                            )}
-                                            <strong>{pet.name}</strong>
-                                        </div>
-                                    </td>
-                                    <td>{speciesLabels[pet.species]}</td>
-                                    <td>{getAgeLabel(pet.birthDate)}</td>
-                                    <td>{sizeLabels[pet.animalSize]}</td>
-                                    <td>
-                                        <span
-                                            className={`dashboard-status ${status.tone}`}
-                                        >
-                                            {status.label}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div className="dashboard-pet-actions">
-                                            <Button
-                                                className="dashboard-edit"
-                                                variant="secondary"
-                                                size="sm"
+    function openCreateModal() {
+        setIsCreateModalOpen(true);
+    }
+
+    function handleCreatePet(pet: DashboardPetInput) {}
+
+    return (
+        <>
+            <DashboardPanel
+                className="dashboard-pets-panel"
+                title="Meus pets"
+                description="Pets cadastrados no abrigo."
+                action={
+                    <Button
+                        variant="primary"
+                        size="md"
+                        onClick={openCreateModal}
+                    >
+                        <Plus size={16} />
+                        Cadastrar pet
+                    </Button>
+                }
+            >
+                <div className="dashboard-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pet</th>
+                                <th>Espécie</th>
+                                <th>Idade</th>
+                                <th>Porte</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {petList.map((pet) => {
+                                const photo = pet.photoUrls[0];
+                                const status = statusMeta[pet.status];
+
+                                return (
+                                    <tr key={pet.id}>
+                                        <td>
+                                            <div className="dashboard-pet-cell">
+                                                {photo && (
+                                                    <img
+                                                        src={photo}
+                                                        alt={`Foto de ${pet.name}`}
+                                                    />
+                                                )}
+                                                <strong>{pet.name}</strong>
+                                            </div>
+                                        </td>
+                                        <td>{speciesLabels[pet.species]}</td>
+                                        <td>{getAgeLabel(pet.birthDate)}</td>
+                                        <td>{sizeLabels[pet.animalSize]}</td>
+                                        <td>
+                                            <span
+                                                className={`dashboard-status ${status.tone}`}
                                             >
-                                                Editar
-                                            </Button>
-                                            <Button
-                                                className="dashboard-delete"
-                                                variant="secondary"
-                                                size="sm"
-                                            >
-                                                Excluir
-                                            </Button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </div>
-        </DashboardPanel>
+                                                {status.label}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div className="dashboard-pet-actions">
+                                                <Button
+                                                    className="dashboard-edit"
+                                                    variant="secondary"
+                                                    size="sm"
+                                                >
+                                                    Editar
+                                                </Button>
+                                                <Button
+                                                    className="dashboard-delete"
+                                                    variant="secondary"
+                                                    size="sm"
+                                                >
+                                                    Excluir
+                                                </Button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            </DashboardPanel>
+
+            {isCreateModalOpen && (
+                <PetFormModal
+                    onClose={closeCreateModal}
+                    onCreate={handleCreatePet}
+                />
+            )}
+        </>
     );
 }
