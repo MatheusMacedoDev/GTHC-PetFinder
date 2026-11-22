@@ -2,16 +2,20 @@ import "./index.css";
 
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
+type ModalSize = "sm" | "md";
+
 type ModalProps = {
     children: ReactNode;
     onClose: () => void;
     className?: string;
+    size?: ModalSize;
 };
 
 export default function Modal({
     children,
     onClose,
     className,
+    size = "md",
 }: ModalProps) {
     const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -67,9 +71,13 @@ export default function Modal({
         if (event.target === event.currentTarget) onClose();
     }
 
-    const modalClassName = className
-        ? `app-modal ${className}`
-        : "app-modal";
+    const modalClassName = [
+        "app-modal",
+        `app-modal-${size}`,
+        className,
+    ]
+        .filter(Boolean)
+        .join(" ");
 
     return (
         <div

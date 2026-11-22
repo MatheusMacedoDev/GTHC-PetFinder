@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 
 import Button from "../../../../components/Button";
 import DashboardPanel from "../../components/DashboardPanel";
+import DeletePetModal from "./components/DeletePetModal";
 import PetFormModal from "./components/PetFormModal";
 
 import { pets } from "./data";
@@ -61,7 +62,9 @@ function getAgeLabel(birthDate: string) {
 
 export default function PetsPanel() {
     const [petModal, setPetModal] = useState<PetModalState>(null);
+    const [petToDelete, setPetToDelete] = useState<DashboardPet | null>(null);
     const closePetModal = useCallback(() => setPetModal(null), []);
+    const closeDeleteModal = useCallback(() => setPetToDelete(null), []);
 
     function openCreateModal() {
         setPetModal({ mode: "create" });
@@ -69,6 +72,10 @@ export default function PetsPanel() {
 
     function openEditModal(pet: DashboardPet) {
         setPetModal({ mode: "edit", pet });
+    }
+
+    function openDeleteModal(pet: DashboardPet) {
+        setPetToDelete(pet);
     }
 
     return (
@@ -144,6 +151,9 @@ export default function PetsPanel() {
                                                     className="dashboard-delete"
                                                     variant="secondary"
                                                     size="sm"
+                                                    onClick={() =>
+                                                        openDeleteModal(pet)
+                                                    }
                                                 >
                                                     Excluir
                                                 </Button>
@@ -167,6 +177,13 @@ export default function PetsPanel() {
                     mode={petModal.mode}
                     pet={petModal.mode === "edit" ? petModal.pet : undefined}
                     onClose={closePetModal}
+                />
+            )}
+
+            {petToDelete && (
+                <DeletePetModal
+                    pet={petToDelete}
+                    onClose={closeDeleteModal}
                 />
             )}
         </>

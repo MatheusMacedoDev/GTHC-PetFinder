@@ -9,7 +9,6 @@
 }
 
 .app-modal {
-    width: min(956px, 100%);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
     border: 1px solid var(--color-border);
@@ -17,6 +16,14 @@
     outline: 0;
     background-color: var(--color-bg-surface);
     box-shadow: 0 24px 70px rgb(from var(--color-text-primary) r g b / 25%);
+}
+
+.app-modal-md {
+    width: min(956px, 100%);
+}
+
+.app-modal-sm {
+    width: min(420px, 100%);
 }
 
 @media (max-width: 420px) {
