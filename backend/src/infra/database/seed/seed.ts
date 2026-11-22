@@ -12,10 +12,6 @@ const DEFAULT_PASSWORD = "pet12345";
 const PUBLIC_API_URL = process.env.PUBLIC_API_URL ?? "http://localhost:3000";
 
 export default async function seed(prisma: PrismaClient) {
-    if (process.env.NODE_ENV === "production") {
-        throw new Error("Refusing to seed a production database.");
-    }
-
     const passwordHash = await bcrypt.hash(DEFAULT_PASSWORD, 10);
 
     await prisma.$transaction(async (transaction) => {
