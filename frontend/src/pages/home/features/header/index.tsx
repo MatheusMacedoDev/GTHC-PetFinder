@@ -1,8 +1,18 @@
 import "./index.css";
+import { useState } from "react";
 import { Heart, PawPrint } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { clearSession, getSession } from "../../../../entities/user/session";
+
 export default function Header() {
+    const [session, setSession] = useState(() => getSession());
+
+    function handleLogout() {
+        clearSession();
+        setSession(null);
+    }
+
     return (
         <header className="home-header">
             <div className="brand-group">
@@ -26,9 +36,19 @@ export default function Header() {
                 <button className="favorite-button">
                     <Heart size={18} />
                 </button>
-                <Link className="login-button" to="/login">
-                    Entrar
-                </Link>
+                {session ? (
+                    <button
+                        className="login-button"
+                        type="button"
+                        onClick={handleLogout}
+                    >
+                        Sair
+                    </button>
+                ) : (
+                    <Link className="login-button" to="/login">
+                        Entrar
+                    </Link>
+                )}
             </div>
         </header>
     );

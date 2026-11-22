@@ -7,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthField from "../../components/AuthField";
 import AuthLayout from "../../components/AuthLayout";
 import Button from "../../components/Button";
+import { registerUser } from "../../entities/user/api";
 import type { UserRole } from "../../entities/user/model";
 import RoleSelector from "./components/RoleSelector";
 import { initialRegisterValues } from "./data";
@@ -16,8 +17,11 @@ import { getRegisterValidationErrors } from "./validation";
 export default function Register() {
     const navigate = useNavigate();
     const [values, setValues] = useState(initialRegisterValues);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const validationErrors = getRegisterValidationErrors(values);
     const validationMessage = validationErrors[0] ?? null;
+    const errorMessage = submitError ?? validationMessage;
     const isValid = validationErrors.length === 0;
 
     function updateField<Key extends keyof RegisterFormValues>(
@@ -39,12 +43,36 @@ export default function Register() {
         }));
     }
 
-    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!isValid) return;
+        if (!isValid || isSubmitting) return;
 
-        navigate("/login");
+        setIsSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            await registerUser({
+                name: values.name.trim(),
+                email: values.email.trim(),
+                password: values.password,
+                role: values.role,
+                shelterName:
+                    values.role === "SHELTER"
+                        ? values.shelterName.trim()
+                        : undefined,
+            });
+
+            navigate("/login");
+        } catch (error) {
+            setSubmitError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao criar a conta.",
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -115,18 +143,18 @@ export default function Register() {
                     }
                 />
 
-                {validationMessage && (
-                    <p className="register-validation">{validationMessage}</p>
-                )}
+                {errorMessage ? (
+                    <p className="register-validation">{errorMessage}</p>
+                ) : null}
 
                 <Button
                     variant="primary"
                     size="lg"
                     type="submit"
                     fullWidth
-                    disabled={!isValid}
+                    disabled={!isValid || isSubmitting}
                 >
-                    Criar conta
+                    {isSubmitting ? "Criando conta..." : "Criar conta"}
                     <ArrowRight size={16} />
                 </Button>
             </form>

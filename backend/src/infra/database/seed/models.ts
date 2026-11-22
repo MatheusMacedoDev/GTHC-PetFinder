@@ -1,17 +1,17 @@
 import type {
-    HousingType,
+    HousingTypes,
     PetSex,
     PetSize,
     PetSpecies,
     PetStatus,
     RequestStatus,
-} from "../../../domain/entities";
+} from "../../../../generated/prisma/client";
 
 export type AdopterSeed = {
     name: string;
     email: string;
     phoneNumber: string;
-    housingType: HousingType;
+    housingType: HousingTypes;
     peopleLivingWithYou: number;
     timeOutOfHome: number;
     petExperience: string;

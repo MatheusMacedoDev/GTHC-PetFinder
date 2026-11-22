@@ -26,8 +26,8 @@ export function getRegisterValidationErrors(values: RegisterFormValues) {
         errors.push("Informe um e-mail válido.");
     }
 
-    if (values.password.length < 8) {
-        errors.push("Crie uma senha com pelo menos 8 caracteres.");
+    if (values.password === "") {
+        errors.push("Crie uma senha.");
     }
 
     if (values.confirmPassword === "") {

@@ -7,8 +7,9 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthField from "../../components/AuthField";
 import AuthLayout from "../../components/AuthLayout";
 import Button from "../../components/Button";
-import type { UserRole } from "../../entities/user/model";
-import RolePreview from "./components/RolePreview";
+import { loginUser } from "../../entities/user/api";
+import { getLandingPath } from "../../entities/user/model";
+import { saveSession } from "../../entities/user/session";
 import type { LoginFormValues } from "./types";
 import { getLoginValidationErrors } from "./validation";
 
@@ -18,10 +19,11 @@ export default function Login() {
         email: "",
         password: "",
     });
-
-    const [previewRole, setPreviewRole] = useState<UserRole>("ADOPTER");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const validationErrors = getLoginValidationErrors(values);
     const validationMessage = validationErrors[0] ?? null;
+    const errorMessage = submitError ?? validationMessage;
     const isValid = validationErrors.length === 0;
 
     function updateField<Key extends keyof LoginFormValues>(
@@ -35,12 +37,31 @@ export default function Login() {
         });
     }
 
-    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!isValid) return;
+        if (!isValid || isSubmitting) return;
 
-        navigate(previewRole === "SHELTER" ? "/dashboard" : "/");
+        setIsSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            const session = await loginUser({
+                email: values.email.trim(),
+                password: values.password,
+            });
+
+            saveSession(session);
+            navigate(getLandingPath(session.user.role));
+        } catch (error) {
+            setSubmitError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao entrar na conta.",
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -69,23 +90,21 @@ export default function Login() {
                     onChange={(password) => updateField("password", password)}
                 />
 
-                {validationMessage && (
-                    <p className="login-validation">{validationMessage}</p>
-                )}
+                {errorMessage ? (
+                    <p className="login-validation">{errorMessage}</p>
+                ) : null}
 
                 <Button
                     variant="primary"
                     size="lg"
                     type="submit"
                     fullWidth
-                    disabled={!isValid}
+                    disabled={!isValid || isSubmitting}
                 >
-                    Entrar
+                    {isSubmitting ? "Entrando..." : "Entrar"}
                     <ArrowRight size={16} />
                 </Button>
             </form>
-
-            <RolePreview value={previewRole} onChange={setPreviewRole} />
 
             <p className="login-footer">
                 Ainda não tem uma conta? <Link to="/register">Cadastre-se</Link>

@@ -3,11 +3,12 @@ import "./index.css";
 import { HandHeart, House, LogOut } from "lucide-react";
 
 import Avatar from "../../components/Avatar";
+import type { UserRole } from "../../../../entities/user/model";
+import { getSession } from "../../../../entities/user/session";
 import type { DashboardSection } from "../../types";
-import { navigationLinks, profile, shelter } from "./data";
-import type { Role } from "./types";
+import { navigationLinks } from "./data";
 
-const roleLabels: Record<Role, string> = {
+const roleLabels: Record<UserRole, string> = {
     ADOPTER: "Adotante",
     SHELTER: "Administrador",
 };
@@ -15,12 +16,20 @@ const roleLabels: Record<Role, string> = {
 type SidebarProps = {
     activeSection: DashboardSection;
     onSectionChange: (section: DashboardSection) => void;
+    onLogout: () => void;
 };
 
 export default function Sidebar({
     activeSection,
     onSectionChange,
+    onLogout,
 }: SidebarProps) {
+    const session = getSession();
+    const user = session?.user;
+    const shelter = user?.shelter ?? null;
+    const userName = user?.name ?? "Usuário";
+    const role = user?.role ?? "SHELTER";
+
     return (
         <aside className="dashboard-sidebar">
             <div className="dashboard-brand">
@@ -35,9 +44,9 @@ export default function Sidebar({
                     <House size={16} />
                 </span>
                 <div>
-                    <strong>{shelter.name}</strong>
+                    <strong>{shelter?.name ?? "Abrigo"}</strong>
                     <small>
-                        {shelter.isVerified
+                        {shelter?.isVerified
                             ? "Abrigo verificado"
                             : "Abrigo não verificado"}
                     </small>
@@ -60,12 +69,12 @@ export default function Sidebar({
 
             <div className="dashboard-sidebar-bottom">
                 <div className="dashboard-profile">
-                    <Avatar name={profile.name} size="sm" />
+                    <Avatar name={userName} size="sm" />
                     <div>
-                        <strong>{profile.name}</strong>
-                        <span>{roleLabels[profile.role]}</span>
+                        <strong>{userName}</strong>
+                        <span>{roleLabels[role]}</span>
                     </div>
-                    <button type="button">
+                    <button type="button" onClick={onLogout}>
                         <LogOut size={15} />
                     </button>
                 </div>
