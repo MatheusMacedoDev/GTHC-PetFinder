@@ -127,8 +127,7 @@ export default function PetDetails({
                             <span>
                                 {pet.shelterVerified
                                     ? "Abrigo verificado"
-                                    : "Abrigo não verificado"}{" "}
-                                · responde em até 1 dia
+                                    : "Abrigo não verificado"}
                             </span>
                         </div>
                         {pet.shelterVerified && <BadgeCheck size={17} />}
@@ -146,9 +145,6 @@ export default function PetDetails({
                             </span>
                         </div>
                         <div className="pet-modal-actions">
-                            <button type="button">
-                                <Heart size={18} />
-                            </button>
                             <button type="button" onClick={onClose}>
                                 <X size={18} />
                             </button>

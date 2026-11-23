@@ -1,6 +1,6 @@
 import "./index.css";
 
-import { Check, HandHeart, Heart, HelpCircle } from "lucide-react";
+import { Check, HandHeart, Heart } from "lucide-react";
 
 import { applicationStages } from "../../data";
 import type { AdoptionPet, ApplicationStage } from "../../types";
@@ -62,7 +62,8 @@ export default function ApplicationSidebar({
                 </span>
                 <h2>Vamos conhecer você</h2>
                 <p>
-                    Leva cerca de 4 minutos. Suas respostas serão enviadas ao abrigo.
+                    Leva cerca de 4 minutos. Suas respostas serão levadas ao
+                    abrigo.
                 </p>
             </div>
 
@@ -78,11 +79,6 @@ export default function ApplicationSidebar({
                 </div>
                 <Heart size={16} strokeWidth={1.6} />
             </div>
-
-            <button className="adoption-application-help" type="button">
-                <HelpCircle size={14} />
-                Precisa de ajuda?
-            </button>
         </aside>
     );
 }

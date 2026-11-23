@@ -101,9 +101,6 @@ export default function ApplicationForm({
                         Voltar
                     </Button>
                 )}
-                <span className="adoption-application-autosave">
-                    Salvo automaticamente
-                </span>
                 <Button
                     variant="primary"
                     size="md"

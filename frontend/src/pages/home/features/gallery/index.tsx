@@ -2,7 +2,7 @@ import "./index.css";
 
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 
-import { ArrowUpRight, Cat, Heart, MapPin, PawPrint } from "lucide-react";
+import { ArrowUpRight, Cat, MapPin, PawPrint } from "lucide-react";
 
 import {
     getPet,
@@ -332,22 +332,10 @@ export default function Gallery({ onAdopt }: GalleryProps) {
                                         >
                                             {petStatusMeta[pet.status].label}
                                         </span>
-                                        <button
-                                            className="gallery-favorite-button"
-                                            type="button"
-                                            onClick={(event) =>
-                                                event.stopPropagation()
-                                            }
-                                        >
-                                            <Heart size={18} />
-                                        </button>
-                                        <button
-                                            className="profile-button"
-                                            type="button"
-                                        >
+                                        <span className="profile-button">
                                             Ver perfil
                                             <ArrowUpRight size={12} />
-                                        </button>
+                                        </span>
                                     </div>
                                     <div className="pet-info">
                                         <div className="pet-title-row">

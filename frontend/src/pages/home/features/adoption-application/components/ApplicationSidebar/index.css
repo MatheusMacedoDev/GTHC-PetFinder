@@ -152,24 +152,6 @@
     color: var(--color-primary);
 }
 
-.adoption-application-help {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 16px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--adoption-color-text-muted);
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.adoption-application-help:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
 @media (max-width: 760px) {
     .adoption-application-sidebar {
         display: grid;
@@ -178,8 +160,7 @@
         padding: 20px;
     }
 
-    .adoption-application-intro p,
-    .adoption-application-help {
+    .adoption-application-intro p {
         display: none;
     }
 

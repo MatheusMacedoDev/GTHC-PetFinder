@@ -37,23 +37,12 @@
     margin-top: 24px;
 }
 
-.adoption-application-autosave {
-    flex: 1;
-    color: var(--adoption-color-text-soft);
-    font-size: 10px;
-    text-align: right;
+.adoption-application-footer > button:last-child {
+    margin-left: auto;
 }
 
 @media (max-width: 420px) {
     .adoption-application-field-row {
         grid-template-columns: 1fr;
-    }
-
-    .adoption-application-autosave {
-        display: none;
-    }
-
-    .adoption-application-footer {
-        justify-content: space-between;
     }
 }

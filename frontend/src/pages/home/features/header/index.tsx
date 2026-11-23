@@ -1,6 +1,6 @@
 import "./index.css";
 import { useState } from "react";
-import { Heart, PawPrint } from "lucide-react";
+import { PawPrint } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { clearSession, getSession } from "../../../../entities/user/session";
@@ -21,21 +21,7 @@ export default function Header() {
                 </span>
                 <h1 className="home-title">PetFinder</h1>
             </div>
-            <nav className="navigator">
-                <a className="nav-link" href="/">
-                    Adotar
-                </a>
-                <a className="nav-link" href="/">
-                    Como funciona
-                </a>
-                <a className="nav-link" href="/">
-                    Abrigos parceiros
-                </a>
-            </nav>
             <div className="header-buttons">
-                <button className="header-favorite-button" type="button">
-                    <Heart size={18} />
-                </button>
                 {session ? (
                     <button
                         className="login-button"

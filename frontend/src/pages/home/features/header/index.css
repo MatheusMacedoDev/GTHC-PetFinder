@@ -30,44 +30,9 @@
     color: var(--color-text-primary);
 }
 
-.navigator {
-    display: flex;
-    gap: 32px;
-}
-
-.nav-link {
-    color: var(--color-text-tertiary);
-    text-decoration: none;
-    font-size: 14px;
-    padding-bottom: 4px;
-}
-
-.nav-link:hover {
-    color: var(--color-primary-hover);
-    border-bottom: 2px solid var(--color-primary);
-}
-
 .header-buttons {
     display: flex;
     gap: 12px;
-}
-
-.header-favorite-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 256px;
-    border: none;
-    background-color: var(--color-neutral);
-    color: var(--color-text-primary);
-}
-
-.header-favorite-button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-text-inverted);
-    cursor: pointer;
 }
 
 .login-button {
