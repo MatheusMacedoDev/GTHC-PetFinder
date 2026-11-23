@@ -17,7 +17,7 @@ type LoginBody = {
     password?: string;
 };
 
-export async function registerUser(req: Request, res: Response) {
+export async function registerUserHandler(req: Request, res: Response) {
     const body = (req.body ?? {}) as RegisterBody;
 
     const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -72,7 +72,7 @@ export async function registerUser(req: Request, res: Response) {
     }
 }
 
-export async function loginUser(req: Request, res: Response) {
+export async function loginUserHandler(req: Request, res: Response) {
     const body = (req.body ?? {}) as LoginBody;
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const password = typeof body.password === "string" ? body.password : "";

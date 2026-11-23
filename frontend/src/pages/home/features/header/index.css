@@ -52,7 +52,7 @@
     gap: 12px;
 }
 
-.favorite-button {
+.header-favorite-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,7 +64,7 @@
     color: var(--color-text-primary);
 }
 
-.favorite-button:hover {
+.header-favorite-button:hover {
     background-color: var(--color-primary);
     color: var(--color-text-inverted);
     cursor: pointer;

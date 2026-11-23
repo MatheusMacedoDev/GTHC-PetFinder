@@ -114,3 +114,14 @@
 .dashboard-pet-actions .dashboard-delete {
     color: var(--dashboard-color-danger);
 }
+
+.dashboard-pets-feedback {
+    padding: 24px 14px;
+    color: var(--dashboard-color-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.dashboard-pets-feedback.is-error {
+    color: var(--dashboard-color-danger);
+}

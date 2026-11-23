@@ -25,7 +25,7 @@
 
 .adoption-application-validation {
     margin-top: 18px;
-    color: #dc5a5a;
+    color: var(--color-error);
     font-size: 11px;
     line-height: 1.4;
 }

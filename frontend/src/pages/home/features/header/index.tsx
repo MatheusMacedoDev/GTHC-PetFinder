@@ -33,7 +33,7 @@ export default function Header() {
                 </a>
             </nav>
             <div className="header-buttons">
-                <button className="favorite-button">
+                <button className="header-favorite-button" type="button">
                     <Heart size={18} />
                 </button>
                 {session ? (

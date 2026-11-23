@@ -23,6 +23,13 @@
     margin-top: 24px;
 }
 
+.delete-pet-error {
+    margin-top: 16px;
+    color: var(--color-error);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
 @media (max-width: 420px) {
     .delete-pet-content {
         padding: 20px;

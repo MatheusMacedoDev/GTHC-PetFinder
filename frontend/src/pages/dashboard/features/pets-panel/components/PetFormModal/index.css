@@ -106,9 +106,10 @@
 }
 
 .pet-form-field input:focus-visible,
-.pet-form-field select:focus-visible {
+.pet-form-field select:focus-visible,
+.pet-form-field .app-textarea:focus-visible {
     outline: 2px solid var(--color-primary);
-    outline-offset: 0;
+    outline-offset: -2px;
 }
 
 .pet-form-field input::placeholder {
@@ -141,7 +142,7 @@
 .pet-form-validation {
     flex-shrink: 0;
     margin-top: 16px;
-    color: #dc5a5a;
+    color: var(--color-error);
     font-size: 11px;
     line-height: 1.4;
 }

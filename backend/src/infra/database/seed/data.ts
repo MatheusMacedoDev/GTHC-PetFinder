@@ -67,11 +67,9 @@ export const petSeeds: PetSeed[] = [
         description:
             "Nina chegou ao abrigo tímida, mas logo mostrou seu lado doce e companheiro. Ama passeios tranquilos, cafuné atrás da orelha e cochilos perto de quem gosta.",
         photoFiles: [
-            "painel-pet-01.webp",
             "detalhes-principal.webp",
             "detalhes-miniatura-01.webp",
             "detalhes-miniatura-02.webp",
-            "detalhes-miniatura-03.webp",
         ],
         isVaccinated: true,
         isNeutered: true,
@@ -90,7 +88,7 @@ export const petSeeds: PetSeed[] = [
         petState: "SP",
         description:
             "Bento é um filhote curioso que adora explorar cada cantinho da casa. Depois de brincar, procura um colo quentinho para descansar.",
-        photoFiles: ["painel-pet-02.webp", "detalhes-galeria-02.webp"],
+        photoFiles: ["detalhes-galeria-02.webp"],
         isVaccinated: true,
         isNeutered: true,
         isDewormed: true,
@@ -108,7 +106,7 @@ export const petSeeds: PetSeed[] = [
         petState: "SP",
         description:
             "Lola é uma beagle alegre e companheira que adora passeios e novos cheiros. É muito gentil com pessoas e outros cães.",
-        photoFiles: ["painel-pet-03.webp", "detalhes-galeria-03.webp"],
+        photoFiles: ["detalhes-galeria-03.webp"],
         isVaccinated: true,
         isNeutered: true,
         isDewormed: true,
@@ -126,7 +124,7 @@ export const petSeeds: PetSeed[] = [
         petState: "SP",
         description:
             "Theo é um gato tranquilo e afetuoso que gosta de observar o movimento pela janela. Ele se adapta bem a novos ambientes e adora receber carinho.",
-        photoFiles: ["painel-pet-04.webp", "detalhes-galeria-04.webp"],
+        photoFiles: ["detalhes-galeria-04.webp"],
         isVaccinated: true,
         isNeutered: true,
         isDewormed: true,
@@ -144,7 +142,7 @@ export const petSeeds: PetSeed[] = [
         petState: "SP",
         description:
             "Maya é uma cadela dócil que gosta de companhia e passeios tranquilos. Procura uma família paciente para compartilhar o dia a dia.",
-        photoFiles: ["painel-pet-05.webp"],
+        photoFiles: ["detalhes-miniatura-03.webp"],
         isVaccinated: true,
         isNeutered: true,
         isDewormed: true,
@@ -162,7 +160,7 @@ export const petSeeds: PetSeed[] = [
         petState: "SP",
         description:
             "Fred é um gato reservado no começo, mas muito afetuoso depois que ganha confiança. Gosta de lugares altos e ambientes tranquilos.",
-        photoFiles: ["painel-pet-06.webp"],
+        photoFiles: ["detalhes-galeria-04.webp"],
         isVaccinated: true,
         isNeutered: true,
         isDewormed: true,

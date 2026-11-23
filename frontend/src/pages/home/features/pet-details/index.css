@@ -122,8 +122,6 @@
 .pet-details-location,
 .pet-metadata,
 .pet-metadata > span,
-.personality-tags,
-.personality-tag,
 .health-tags,
 .health-tags > span,
 .adoption-section > p,
@@ -155,6 +153,16 @@
     background-color: var(--color-bg-banner);
     color: var(--color-primary-hover);
     font-size: 9px;
+}
+
+.available-badge.process {
+    background-color: var(--color-secundary);
+    color: var(--color-text-secundary);
+}
+
+.available-badge.adopted {
+    background-color: var(--color-bg-info);
+    color: var(--color-text-info);
 }
 
 .pet-modal-actions {
@@ -226,37 +234,19 @@
     line-height: 1.2;
 }
 
-.personality-tags,
 .health-tags {
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 12px;
 }
 
-.personality-tag,
 .health-tags > span {
     gap: 5px;
     padding: 6px 9px;
     border-radius: 999px;
-    background-color: var(--color-neutral);
-    color: var(--color-text-tertiary);
-    font-size: 10px;
-}
-
-.personality-tag.mint,
-.health-tags > span {
     background-color: var(--color-bg-banner);
     color: var(--color-primary-hover);
-}
-
-.personality-tag.gold {
-    background-color: var(--color-secundary);
-    color: var(--color-text-secundary);
-}
-
-.personality-tag.blue {
-    background-color: var(--color-bg-info);
-    color: var(--color-text-info);
+    font-size: 10px;
 }
 
 .pet-description {
@@ -264,34 +254,6 @@
     color: var(--color-text-tertiary);
     font-size: 12px;
     line-height: 1.5;
-}
-
-.ideal-home-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.ideal-home-item {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px;
-    border-radius: 10px;
-    background-color: var(--color-neutral);
-    color: var(--color-primary);
-}
-
-.ideal-home-item strong {
-    color: var(--color-text-primary);
-    font-size: 10px;
-}
-
-.ideal-home-item span {
-    color: var(--color-text-tertiary);
-    font-size: 9px;
 }
 
 .adoption-section {
@@ -313,6 +275,12 @@
 
 .adoption-section > button {
     margin-top: 12px;
+}
+
+.adoption-section > .pet-adopted-note {
+    margin-top: 10px;
+    color: var(--color-text-secundary);
+    font-weight: 700;
 }
 
 @media (max-width: 760px) {
@@ -357,9 +325,5 @@
 
     .pet-thumbnails button {
         height: 74px;
-    }
-
-    .ideal-home-grid {
-        grid-template-columns: 1fr;
     }
 }

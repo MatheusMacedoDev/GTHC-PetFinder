@@ -9,13 +9,13 @@ import Modal from "../../../../../../components/Modal";
 import Textarea from "../../../../../../components/Textarea";
 
 import type {
-    DashboardPet,
-    DashboardPetInput,
+    PetDetail,
+    PetInput,
     PetSex,
     PetSize,
     PetSpecies,
     PetStatus,
-} from "../../types";
+} from "../../../../../../entities/pet/model";
 
 type PetFormValues = {
     name: string;
@@ -53,7 +53,7 @@ const initialPetFormValues: PetFormValues = {
     isMicrochipped: false,
 };
 
-function getInitialValues(pet?: DashboardPet): PetFormValues {
+function getInitialValues(pet?: PetDetail): PetFormValues {
     if (!pet) return initialPetFormValues;
 
     return {
@@ -127,9 +127,9 @@ function getValidationErrors(values: PetFormValues) {
 
 type PetFormModalProps = {
     mode: "create" | "edit";
-    pet?: DashboardPet;
+    pet?: PetDetail;
     onClose: () => void;
-    onSubmit?: (pet: DashboardPetInput) => void;
+    onSubmit?: (pet: PetInput) => Promise<void>;
 };
 
 export default function PetFormModal({
@@ -140,8 +140,11 @@ export default function PetFormModal({
 }: PetFormModalProps) {
     const isEditing = mode === "edit";
     const [values, setValues] = useState(() => getInitialValues(pet));
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const validationErrors = getValidationErrors(values);
     const validationMessage = validationErrors[0] ?? null;
+    const errorMessage = submitError ?? validationMessage;
     const isValid = validationErrors.length === 0;
 
     function updateField<Key extends keyof PetFormValues>(
@@ -155,29 +158,45 @@ export default function PetFormModal({
         });
     }
 
-    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!isValid) return;
+        if (!isValid || isSubmitting) return;
 
-        onSubmit?.({
-            name: values.name.trim(),
-            species: values.species,
-            birthDate: values.birthDate,
-            animalSize: values.animalSize,
-            description: values.description.trim(),
-            photoUrls: [values.photoUrl.trim()],
-            status: isEditing ? values.status : "AVAILABLE",
-            sex: values.sex,
-            breed: values.breed.trim(),
-            petCity: values.petCity.trim(),
-            petState: values.petState.trim().toUpperCase(),
-            isVaccinated: values.isVaccinated,
-            isNeutered: values.isNeutered,
-            isDewormed: values.isDewormed,
-            isMicrochipped: values.isMicrochipped,
-        });
-        onClose();
+        setIsSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            await onSubmit?.({
+                name: values.name.trim(),
+                species: values.species,
+                birthDate: values.birthDate,
+                animalSize: values.animalSize,
+                description: values.description.trim(),
+                photoUrls:
+                    isEditing && pet
+                        ? [values.photoUrl.trim(), ...pet.photoUrls.slice(1)]
+                        : [values.photoUrl.trim()],
+                status: isEditing ? values.status : "AVAILABLE",
+                sex: values.sex,
+                breed: values.breed.trim(),
+                petCity: values.petCity.trim(),
+                petState: values.petState.trim().toUpperCase(),
+                isVaccinated: values.isVaccinated,
+                isNeutered: values.isNeutered,
+                isDewormed: values.isDewormed,
+                isMicrochipped: values.isMicrochipped,
+            });
+            onClose();
+        } catch (error) {
+            setSubmitError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao salvar o pet.",
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -400,23 +419,30 @@ export default function PetFormModal({
                         </label>
                     </div>
 
-                    {validationMessage && (
-                        <p className="pet-form-validation">
-                            {validationMessage}
-                        </p>
+                    {errorMessage && (
+                        <p className="pet-form-validation">{errorMessage}</p>
                     )}
 
                     <div className="pet-form-footer">
-                        <Button variant="secondary" size="md" onClick={onClose}>
+                        <Button
+                            variant="secondary"
+                            size="md"
+                            onClick={onClose}
+                            disabled={isSubmitting}
+                        >
                             Cancelar
                         </Button>
                         <Button
                             variant="primary"
                             size="md"
                             type="submit"
-                            disabled={!isValid}
+                            disabled={!isValid || isSubmitting}
                         >
-                            {isEditing ? "Salvar alterações" : "Cadastrar pet"}
+                            {isSubmitting
+                                ? "Salvando..."
+                                : isEditing
+                                  ? "Salvar alterações"
+                                  : "Cadastrar pet"}
                         </Button>
                     </div>
                 </form>

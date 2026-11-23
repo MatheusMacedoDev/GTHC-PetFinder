@@ -1,3 +1,5 @@
+import "./index.css";
+
 import { useCallback, useState } from "react";
 
 import type { Pet } from "../../entities/pet/model";
@@ -11,7 +13,7 @@ export default function Home() {
     const closeAdoption = useCallback(() => setAdoptionPet(null), []);
 
     return (
-        <div>
+        <div className="home-page">
             <Header />
             <Banner />
             <Gallery onAdopt={setAdoptionPet} />
