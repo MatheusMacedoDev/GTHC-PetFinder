@@ -56,6 +56,10 @@ export default function ReviewStage({ values }: ReviewStageProps) {
                 <dd>{formatExperience(values.experience)}</dd>
             </div>
             <div>
+                <dt>Motivação</dt>
+                <dd>{values.motivation}</dd>
+            </div>
+            <div>
                 <dt>Acordo</dt>
                 <dd>{formatAgreement(values.agreement)}</dd>
             </div>

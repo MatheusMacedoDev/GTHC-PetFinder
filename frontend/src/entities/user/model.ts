@@ -6,6 +6,14 @@ export type AuthShelter = {
     isVerified: boolean;
 };
 
+export type AdopterProfile = {
+    phoneNumber: string;
+    housingType: "HOUSE" | "APARTMENT";
+    peopleLivingWithYou: number;
+    timeOutOfHome: number;
+    petExperience: string;
+};
+
 export type AuthUser = {
     id: number;
     name: string;
@@ -13,6 +21,7 @@ export type AuthUser = {
     role: UserRole;
     shelterId: number | null;
     shelter: AuthShelter | null;
+    adopter: AdopterProfile | null;
 };
 
 export type AuthSession = {

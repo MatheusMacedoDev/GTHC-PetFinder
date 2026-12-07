@@ -10,6 +10,7 @@ import AgreementCheckbox from "../../components/AgreementCheckbox";
 import ExperienceField from "../../components/ExperienceField";
 import IntegerField from "../../components/IntegerField";
 import ResidenceField from "../../components/ResidenceField";
+import Textarea from "../../../../../../../../components/Textarea";
 
 type HomeRoutineStageProps = {
     values: ApplicationFormValues;
@@ -36,6 +37,10 @@ export default function HomeRoutineStage({
 
     function handleExperienceChange(experience: string) {
         updateField("experience", experience);
+    }
+
+    function handleMotivationChange(motivation: string) {
+        updateField("motivation", motivation);
     }
 
     function handleAgreementChange(agreement: boolean) {
@@ -93,6 +98,17 @@ export default function HomeRoutineStage({
                 value={values.experience}
                 onChange={handleExperienceChange}
             />
+
+            <label className="adoption-application-field adoption-application-experience">
+                <span className="adoption-application-label-row">
+                    <span>Por que você quer adotar?</span>
+                </span>
+                <Textarea
+                    value={values.motivation}
+                    placeholder="Conte o que motivou seu interesse em adotar..."
+                    onChange={handleMotivationChange}
+                />
+            </label>
 
             <AgreementCheckbox
                 checked={values.agreement}

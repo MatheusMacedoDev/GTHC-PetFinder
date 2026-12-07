@@ -4,6 +4,11 @@ import { useState, type SubmitEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import Button from "../../../../../../components/Button";
+import { createAdoptionRequest } from "../../../../../../entities/adoption/api";
+import {
+    getSession,
+    saveSession,
+} from "../../../../../../entities/user/session";
 import { applicationStages, initialApplicationValues } from "../../data";
 import type { ApplicationFormValues } from "../../types";
 import HomeRoutineStage from "./stages/HomeRoutineStage";
@@ -13,27 +18,54 @@ import { getValidationErrors } from "./validation";
 
 type ApplicationFormProps = {
     currentStage: number;
+    petId: number;
     onBack: () => void;
     onNext: () => void;
     onSubmit: () => void;
 };
 
+function getInitialValues(): ApplicationFormValues {
+    const session = getSession();
+    const adopter = session?.user.adopter;
+
+    return {
+        ...initialApplicationValues,
+        name: session?.user.name ?? "",
+        email: session?.user.email ?? "",
+        phone: adopter?.phoneNumber ?? "",
+        residence:
+            adopter?.housingType === "APARTMENT" ? "apartamento" : "casa",
+        household:
+            adopter?.peopleLivingWithYou ??
+            initialApplicationValues.household,
+        timeAway:
+            adopter?.timeOutOfHome ?? initialApplicationValues.timeAway,
+        experience: adopter?.petExperience ?? "",
+    };
+}
+
 export default function ApplicationForm({
     currentStage,
+    petId,
     onBack,
     onNext,
     onSubmit,
 }: ApplicationFormProps) {
-    const [values, setValues] = useState(initialApplicationValues);
+    const [values, setValues] =
+        useState<ApplicationFormValues>(getInitialValues);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const isLastStage = currentStage === applicationStages.length;
     const validationErrors = getValidationErrors(currentStage, values);
     const validationMessage = validationErrors[0] ?? null;
+    const errorMessage = submitError ?? validationMessage;
     const isCurrentStageValid = validationErrors.length === 0;
 
     function updateField<Key extends keyof ApplicationFormValues>(
         key: Key,
         value: ApplicationFormValues[Key],
     ) {
+        setSubmitError(null);
         setValues((current) => {
             const next = { ...current };
             next[key] = value;
@@ -41,19 +73,78 @@ export default function ApplicationForm({
         });
     }
 
+    function handleBack() {
+        setSubmitError(null);
+        onBack();
+    }
+
     function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
     }
 
     function handlePrimaryAction() {
-        if (!isCurrentStageValid) return;
+        if (!isCurrentStageValid || isSubmitting) return;
 
         if (isLastStage) {
-            onSubmit();
+            void submitApplication();
             return;
         }
 
         onNext();
+    }
+
+    async function submitApplication() {
+        setIsSubmitting(true);
+        setSubmitError(null);
+
+        try {
+            await createAdoptionRequest({
+                petId,
+                name: values.name.trim(),
+                email: values.email.trim(),
+                phone: values.phone.trim(),
+                housingType:
+                    values.residence === "casa" ? "HOUSE" : "APARTMENT",
+                peopleLivingWithYou: values.household,
+                timeOutOfHome: values.timeAway,
+                petExperience: values.experience.trim(),
+                motivation: values.motivation.trim(),
+                allInAgreement: values.agreement,
+            });
+
+            const session = getSession();
+
+            if (session) {
+                saveSession({
+                    ...session,
+                    user: {
+                        ...session.user,
+                        name: values.name.trim(),
+                        email: values.email.trim().toLowerCase(),
+                        adopter: {
+                            phoneNumber: values.phone.trim(),
+                            housingType:
+                                values.residence === "casa"
+                                    ? "HOUSE"
+                                    : "APARTMENT",
+                            peopleLivingWithYou: values.household,
+                            timeOutOfHome: values.timeAway,
+                            petExperience: values.experience.trim(),
+                        },
+                    },
+                });
+            }
+
+            onSubmit();
+        } catch (error) {
+            setSubmitError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao enviar a solicitação de adoção.",
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     function renderStage() {
@@ -80,13 +171,13 @@ export default function ApplicationForm({
         <form className="adoption-application-form" onSubmit={handleSubmit}>
             {renderStage()}
 
-            {validationMessage && (
+            {errorMessage && (
                 <p
                     className="adoption-application-validation"
                     id="adoption-application-validation"
                     role="status"
                 >
-                    {validationMessage}
+                    {errorMessage}
                 </p>
             )}
 
@@ -95,7 +186,8 @@ export default function ApplicationForm({
                     <Button
                         variant="secondary"
                         size="md"
-                        onClick={onBack}
+                        disabled={isSubmitting}
+                        onClick={handleBack}
                     >
                         <ArrowLeft size={14} />
                         Voltar
@@ -104,10 +196,14 @@ export default function ApplicationForm({
                 <Button
                     variant="primary"
                     size="md"
-                    disabled={!isCurrentStageValid}
+                    disabled={!isCurrentStageValid || isSubmitting}
                     onClick={handlePrimaryAction}
                 >
-                    {isLastStage ? "Enviar" : "Continuar"}
+                    {isSubmitting
+                        ? "Enviando..."
+                        : isLastStage
+                          ? "Enviar"
+                          : "Continuar"}
                     <ArrowRight size={14} />
                 </Button>
             </div>

@@ -8,6 +8,7 @@ export type ApplicationFormValues = {
     household: number;
     timeAway: number;
     experience: string;
+    motivation: string;
     agreement: boolean;
 };
 

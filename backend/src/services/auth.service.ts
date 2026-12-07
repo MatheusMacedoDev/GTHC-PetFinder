@@ -3,12 +3,24 @@ import { SignJWT } from "jose";
 
 import { env } from "../config/env";
 import { prisma } from "../infra/database/connection";
-import { Prisma, type Role } from "../../generated/prisma/client";
+import {
+    Prisma,
+    type HousingTypes,
+    type Role,
+} from "../../generated/prisma/client";
 
 export type AuthShelter = {
     id: number;
     name: string;
     isVerified: boolean;
+};
+
+export type AuthAdopter = {
+    phoneNumber: string;
+    housingType: HousingTypes;
+    peopleLivingWithYou: number;
+    timeOutOfHome: number;
+    petExperience: string;
 };
 
 export type AuthUser = {
@@ -18,6 +30,7 @@ export type AuthUser = {
     role: Role;
     shelterId: number | null;
     shelter: AuthShelter | null;
+    adopter: AuthAdopter | null;
 };
 
 export type RegisterInput = {
@@ -44,6 +57,15 @@ const userSelect = {
     email: true,
     role: true,
     shelterId: true,
+    adopter: {
+        select: {
+            phoneNumber: true,
+            housingType: true,
+            peopleLivingWithYou: true,
+            timeOutOfHome: true,
+            petExperience: true,
+        },
+    },
     shelter: {
         select: {
             id: true,
@@ -142,6 +164,7 @@ export async function login(input: LoginInput): Promise<AuthSession | null> {
             role: user.role,
             shelterId: user.shelterId,
             shelter: user.shelter,
+            adopter: user.adopter,
         },
     };
 }

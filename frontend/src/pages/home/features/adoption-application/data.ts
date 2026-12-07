@@ -30,5 +30,6 @@ export const initialApplicationValues: ApplicationFormValues = {
     household: 2,
     timeAway: 6,
     experience: "",
+    motivation: "",
     agreement: false,
 };

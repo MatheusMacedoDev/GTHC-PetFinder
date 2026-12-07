@@ -106,6 +106,7 @@ export default function AdoptionApplication({
 
                     <ApplicationForm
                         currentStage={currentStage}
+                        petId={pet.id}
                         onBack={handleBack}
                         onNext={handleNext}
                         onSubmit={onClose}

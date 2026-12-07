@@ -51,6 +51,15 @@ export function getValidationErrors(
         }
     }
 
+    if (stage >= 2 && values.motivation.trim() === "") {
+        addError(
+            errors,
+            stage === 2
+                ? "Informe sua motivação para continuar."
+                : "Informe sua motivação para enviar.",
+        );
+    }
+
     if (stage >= 2 && !values.agreement) {
         addError(
             errors,

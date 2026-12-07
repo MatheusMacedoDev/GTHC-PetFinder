@@ -29,11 +29,7 @@ type PetDetailsProps = {
     onAdopt: (pet: Pet) => void;
 };
 
-export default function PetDetails({
-    pet,
-    onClose,
-    onAdopt,
-}: PetDetailsProps) {
+export default function PetDetails({ pet, onClose, onAdopt }: PetDetailsProps) {
     const [photoIndex, setPhotoIndex] = useState(0);
     const dialogRef = useRef<HTMLElement>(null);
 
