@@ -21,3 +21,14 @@ export type AdoptionRequestSummary = {
     status: AdoptionRequestStatus;
     createdAt: string;
 };
+
+export type ShelterAdoptionRequest = {
+    id: number;
+    petName: string;
+    adopterName: string;
+    createdAt: string;
+    motivation: string;
+    status: AdoptionRequestStatus;
+    housingType: HousingType;
+    petExperience: string;
+};

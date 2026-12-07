@@ -1,7 +1,10 @@
 import type { Request, Response } from "express";
 
 import type { HousingTypes } from "../../generated/prisma/client";
-import { createAdoptionRequest } from "../services/adoption.service";
+import {
+    createAdoptionRequest,
+    listAdoptionRequests,
+} from "../services/adoption.service";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -169,5 +172,27 @@ export async function createAdoptionRequestHandler(
         return res
             .status(500)
             .json({ error: "Erro ao enviar a solicitação de adoção." });
+    }
+}
+
+export async function listAdoptionRequestsHandler(
+    req: Request,
+    res: Response,
+) {
+    const shelterId = req.user?.shelterId;
+
+    if (!shelterId) {
+        return res.status(403).json({ error: "Abrigo não identificado." });
+    }
+
+    try {
+        const requests = await listAdoptionRequests(shelterId);
+
+        return res.json(requests);
+    } catch (error) {
+        console.error(error);
+        return res
+            .status(500)
+            .json({ error: "Erro ao buscar os pedidos de adoção." });
     }
 }

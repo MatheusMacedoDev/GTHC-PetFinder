@@ -49,6 +49,17 @@
     line-height: 1.5;
 }
 
+.dashboard-feedback {
+    padding: 24px 14px;
+    color: var(--dashboard-color-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.dashboard-feedback.is-error {
+    color: var(--dashboard-color-danger);
+}
+
 .dashboard-page-heading .dashboard-logout {
     display: none;
     flex-shrink: 0;

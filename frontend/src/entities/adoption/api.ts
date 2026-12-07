@@ -3,6 +3,7 @@ import { apiRequest } from "../../shared/api";
 import type {
     AdoptionRequestSummary,
     CreateAdoptionRequestInput,
+    ShelterAdoptionRequest,
 } from "./model";
 
 export function createAdoptionRequest(
@@ -12,4 +13,8 @@ export function createAdoptionRequest(
         method: "POST",
         body: JSON.stringify(input),
     });
+}
+
+export function listAdoptionRequests(): Promise<ShelterAdoptionRequest[]> {
+    return apiRequest<ShelterAdoptionRequest[]>("/adoptions");
 }

@@ -26,6 +26,17 @@ export type AdoptionRequestSummary = {
     createdAt: Date;
 };
 
+export type ShelterAdoptionRequest = {
+    id: number;
+    petName: string;
+    adopterName: string;
+    createdAt: Date;
+    motivation: string;
+    status: RequestStatus;
+    housingType: HousingTypes;
+    petExperience: string;
+};
+
 export type CreateAdoptionRequestResult =
     | { ok: true; request: AdoptionRequestSummary }
     | {
@@ -138,4 +149,53 @@ export async function createAdoptionRequest(
     } catch (error) {
         throw error;
     }
+}
+
+export async function listAdoptionRequests(
+    shelterId: number,
+): Promise<ShelterAdoptionRequest[]> {
+    const requests = await prisma.adoptionRequest.findMany({
+        where: {
+            pet: {
+                shelterId,
+                deletedAt: null,
+            },
+        },
+        select: {
+            id: true,
+            createdAt: true,
+            motivation: true,
+            status: true,
+            pet: {
+                select: {
+                    name: true,
+                },
+            },
+            adopter: {
+                select: {
+                    housingType: true,
+                    petExperience: true,
+                    user: {
+                        select: {
+                            name: true,
+                        },
+                    },
+                },
+            },
+        },
+        orderBy: {
+            createdAt: "desc",
+        },
+    });
+
+    return requests.map((request) => ({
+        id: request.id,
+        petName: request.pet.name,
+        adopterName: request.adopter.user.name,
+        createdAt: request.createdAt,
+        motivation: request.motivation,
+        status: request.status,
+        housingType: request.adopter.housingType,
+        petExperience: request.adopter.petExperience,
+    }));
 }

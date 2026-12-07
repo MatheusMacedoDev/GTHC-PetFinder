@@ -144,16 +144,16 @@ export default function PetsPanel() {
                 }
             >
                 {error && (
-                    <p className="dashboard-pets-feedback is-error">{error}</p>
+                    <p className="dashboard-feedback is-error">{error}</p>
                 )}
 
                 {isLoading ? (
-                    <p className="dashboard-pets-feedback">
+                    <p className="dashboard-feedback">
                         Carregando pets...
                     </p>
                 ) : pets.length === 0 ? (
                     error ? null : (
-                        <p className="dashboard-pets-feedback">
+                        <p className="dashboard-feedback">
                             Nenhum pet cadastrado.
                         </p>
                     )
