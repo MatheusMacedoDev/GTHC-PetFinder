@@ -1,5 +1,4 @@
 import {
-    Prisma,
     RequestStatus,
     type HousingTypes,
 } from "../../generated/prisma/client";
@@ -46,6 +45,15 @@ export type CreateAdoptionRequestResult =
               | "pet_adopted"
               | "duplicate_request"
               | "email_taken";
+      };
+
+export type AdoptionRequestDecision = "APPROVED" | "REJECTED";
+
+export type UpdateAdoptionRequestStatusResult =
+    | { ok: true; request: AdoptionRequestSummary }
+    | {
+          ok: false;
+          reason: "not_found" | "already_processed" | "pet_adopted";
       };
 
 const activeRequestStatuses = [RequestStatus.PENDING, RequestStatus.APPROVED];
@@ -198,4 +206,90 @@ export async function listAdoptionRequests(
         housingType: request.adopter.housingType,
         petExperience: request.adopter.petExperience,
     }));
+}
+
+export async function updateAdoptionRequestStatus(
+    id: number,
+    shelterId: number,
+    status: AdoptionRequestDecision,
+): Promise<UpdateAdoptionRequestStatusResult> {
+    return prisma.$transaction(async (transaction) => {
+        const request = await transaction.adoptionRequest.findFirst({
+            where: {
+                id,
+                pet: {
+                    shelterId,
+                    deletedAt: null,
+                },
+            },
+            select: {
+                id: true,
+                petId: true,
+                status: true,
+                pet: {
+                    select: {
+                        status: true,
+                    },
+                },
+            },
+        });
+
+        if (!request) {
+            return { ok: false, reason: "not_found" };
+        }
+
+        if (request.status !== "PENDING") {
+            return { ok: false, reason: "already_processed" };
+        }
+
+        if (request.pet.status === "ADOPTED") {
+            return { ok: false, reason: "pet_adopted" };
+        }
+
+        const updatedRequest = await transaction.adoptionRequest.update({
+            where: { id: request.id },
+            data: { status },
+            select: {
+                id: true,
+                petId: true,
+                status: true,
+                createdAt: true,
+            },
+        });
+
+        if (status === "APPROVED") {
+            await transaction.pet.update({
+                where: { id: request.petId },
+                data: { status: "ADOPTED" },
+            });
+
+            await transaction.adoptionRequest.updateMany({
+                where: {
+                    petId: request.petId,
+                    id: { not: request.id },
+                    status: "PENDING",
+                },
+                data: { status: "REJECTED" },
+            });
+        } else {
+            const remainingPending = await transaction.adoptionRequest.count({
+                where: {
+                    petId: request.petId,
+                    status: "PENDING",
+                },
+            });
+
+            if (remainingPending === 0) {
+                await transaction.pet.updateMany({
+                    where: {
+                        id: request.petId,
+                        status: "IN_PROGRESS",
+                    },
+                    data: { status: "AVAILABLE" },
+                });
+            }
+        }
+
+        return { ok: true, request: updatedRequest };
+    });
 }

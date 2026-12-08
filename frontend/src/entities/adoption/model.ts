@@ -2,6 +2,11 @@ export type HousingType = "HOUSE" | "APARTMENT";
 
 export type AdoptionRequestStatus = "PENDING" | "APPROVED" | "REJECTED";
 
+export type AdoptionRequestDecision = Extract<
+    AdoptionRequestStatus,
+    "APPROVED" | "REJECTED"
+>;
+
 export type CreateAdoptionRequestInput = {
     petId: number;
     name: string;

@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import { Check, House } from "lucide-react";
 
 import Button from "../../../../components/Button";
-import { listAdoptionRequests } from "../../../../entities/adoption/api";
+import {
+    listAdoptionRequests,
+    updateAdoptionRequestStatus,
+} from "../../../../entities/adoption/api";
 import type {
+    AdoptionRequestDecision,
     HousingType,
     ShelterAdoptionRequest,
 } from "../../../../entities/adoption/model";
@@ -36,6 +40,8 @@ export default function RequestsPanel() {
     const [requests, setRequests] = useState<ShelterAdoptionRequest[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
+    const [actionError, setActionError] = useState<string | null>(null);
+    const [isUpdating, setIsUpdating] = useState(false);
     const pendingRequests = requests.filter(
         (request) => request.status === "PENDING",
     );
@@ -69,6 +75,53 @@ export default function RequestsPanel() {
         };
     }, []);
 
+    async function updateStatus(
+        id: number,
+        status: AdoptionRequestDecision,
+    ) {
+        setIsUpdating(true);
+        setActionError(null);
+
+        try {
+            await updateAdoptionRequestStatus(id, status);
+        } catch (error) {
+            setActionError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao atualizar a solicitação de adoção.",
+            );
+            setIsUpdating(false);
+            return;
+        }
+
+        setRequests([]);
+        setLoadError(null);
+        setIsLoading(true);
+
+        try {
+            const data = await listAdoptionRequests();
+            setRequests(data);
+            setLoadError(null);
+        } catch (error) {
+            setLoadError(
+                error instanceof Error
+                    ? error.message
+                    : "Erro ao carregar os pedidos de adoção.",
+            );
+        } finally {
+            setIsLoading(false);
+            setIsUpdating(false);
+        }
+    }
+
+    function handleApprove(id: number) {
+        void updateStatus(id, "APPROVED");
+    }
+
+    function handleReject(id: number) {
+        void updateStatus(id, "REJECTED");
+    }
+
     return (
         <DashboardPanel
             title="Pedidos de adoção"
@@ -76,6 +129,10 @@ export default function RequestsPanel() {
         >
             {loadError && (
                 <p className="dashboard-feedback is-error">{loadError}</p>
+            )}
+
+            {actionError && (
+                <p className="dashboard-feedback is-error">{actionError}</p>
             )}
 
             {isLoading ? (
@@ -112,10 +169,20 @@ export default function RequestsPanel() {
                                 {request.motivation}
                             </p>
                             <div className="dashboard-request-actions">
-                                <Button variant="danger" size="lg">
+                                <Button
+                                    variant="danger"
+                                    size="lg"
+                                    disabled={isUpdating}
+                                    onClick={() => handleReject(request.id)}
+                                >
                                     Recusar
                                 </Button>
-                                <Button variant="primary" size="lg">
+                                <Button
+                                    variant="primary"
+                                    size="lg"
+                                    disabled={isUpdating}
+                                    onClick={() => handleApprove(request.id)}
+                                >
                                     <Check size={16} />
                                     Aprovar
                                 </Button>

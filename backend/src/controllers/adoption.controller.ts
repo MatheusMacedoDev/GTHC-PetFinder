@@ -4,6 +4,8 @@ import type { HousingTypes } from "../../generated/prisma/client";
 import {
     createAdoptionRequest,
     listAdoptionRequests,
+    updateAdoptionRequestStatus,
+    type AdoptionRequestDecision,
 } from "../services/adoption.service";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -19,6 +21,10 @@ type AdoptionRequestBody = {
     petExperience?: string;
     motivation?: string;
     allInAgreement?: boolean;
+};
+
+type UpdateAdoptionRequestBody = {
+    status?: string;
 };
 
 function isValidPhone(phone: string) {
@@ -175,10 +181,7 @@ export async function createAdoptionRequestHandler(
     }
 }
 
-export async function listAdoptionRequestsHandler(
-    req: Request,
-    res: Response,
-) {
+export async function listAdoptionRequestsHandler(req: Request, res: Response) {
     const shelterId = req.user?.shelterId;
 
     if (!shelterId) {
@@ -194,5 +197,62 @@ export async function listAdoptionRequestsHandler(
         return res
             .status(500)
             .json({ error: "Erro ao buscar os pedidos de adoção." });
+    }
+}
+
+export async function updateAdoptionRequestStatusHandler(
+    req: Request,
+    res: Response,
+) {
+    const shelterId = req.user?.shelterId;
+
+    if (!shelterId) {
+        return res.status(403).json({ error: "Abrigo não identificado." });
+    }
+
+    const id = Number(req.params.id);
+    const body = (req.body ?? {}) as UpdateAdoptionRequestBody;
+
+    const status =
+        typeof body.status === "string" ? body.status.toUpperCase() : "";
+
+    if (status !== "APPROVED" && status !== "REJECTED") {
+        return res.status(400).json({ error: "Status inválido." });
+    }
+
+    const decision: AdoptionRequestDecision = status;
+
+    try {
+        const result = await updateAdoptionRequestStatus(
+            id,
+            shelterId,
+            decision,
+        );
+
+        if (!result.ok) {
+            if (result.reason === "not_found") {
+                return res
+                    .status(404)
+                    .json({ error: "Solicitação de adoção não encontrada." });
+            }
+
+            if (result.reason === "pet_adopted") {
+                return res
+                    .status(400)
+                    .json({ error: "Este pet já foi adotado." });
+            }
+
+            return res
+                .status(400)
+                .json({ error: "Esta solicitação já foi processada." });
+        }
+
+        return res.json({ request: result.request });
+    } catch (error) {
+        console.error(error);
+
+        return res
+            .status(500)
+            .json({ error: "Erro ao atualizar a solicitação de adoção." });
     }
 }

@@ -58,4 +58,7 @@ export type PetDetail = {
     };
 };
 
-export type PetInput = Omit<PetDetail, "id" | "shelterId" | "shelter">;
+export type PetInput = Omit<
+    PetDetail,
+    "id" | "shelterId" | "shelter" | "status"
+>;

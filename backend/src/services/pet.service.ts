@@ -52,7 +52,6 @@ export type PetInput = {
     animalSize: PetSize;
     description: string;
     photoUrls: string[];
-    status: PetStatus;
     sex: PetSex;
     breed: string;
     petCity: string;
@@ -238,23 +237,39 @@ export async function deletePet(
     id: number,
     shelterId: number,
 ): Promise<boolean> {
-    const existingPet = await prisma.pet.findFirst({
-        where: {
-            id,
-            shelterId,
-            deletedAt: null,
-        },
-        select: { id: true },
+    return prisma.$transaction(async (transaction) => {
+        const pet = await transaction.pet.findFirst({
+            where: {
+                id,
+                shelterId,
+                deletedAt: null,
+            },
+            select: {
+                id: true,
+            },
+        });
+
+        if (!pet) {
+            return false;
+        }
+
+        await transaction.pet.update({
+            where: { id: pet.id },
+            data: {
+                deletedAt: new Date(),
+            },
+        });
+
+        await transaction.adoptionRequest.updateMany({
+            where: {
+                petId: pet.id,
+                status: "PENDING",
+            },
+            data: {
+                status: "REJECTED",
+            },
+        });
+
+        return true;
     });
-
-    if (!existingPet) {
-        return false;
-    }
-
-    await prisma.pet.update({
-        where: { id: existingPet.id },
-        data: { deletedAt: new Date() },
-    });
-
-    return true;
 }

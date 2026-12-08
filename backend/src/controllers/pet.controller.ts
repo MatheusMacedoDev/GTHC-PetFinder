@@ -4,7 +4,6 @@ import type {
     PetSex,
     PetSize,
     PetSpecies,
-    PetStatus,
 } from "../../generated/prisma/client";
 import {
     createPet,
@@ -22,7 +21,6 @@ type PetBody = {
     animalSize?: string;
     description?: string;
     photoUrls?: string[];
-    status?: string;
     sex?: string;
     breed?: string;
     petCity?: string;
@@ -43,7 +41,6 @@ function parsePetBody(value: Request["body"]): PetInput {
         animalSize: (body.animalSize ?? "MEDIUM").toUpperCase() as PetSize,
         description: body.description ?? "",
         photoUrls: Array.isArray(body.photoUrls) ? body.photoUrls : [],
-        status: (body.status ?? "AVAILABLE").toUpperCase() as PetStatus,
         sex: (body.sex ?? "FEMALE").toUpperCase() as PetSex,
         breed: body.breed ?? "",
         petCity: body.petCity ?? "",

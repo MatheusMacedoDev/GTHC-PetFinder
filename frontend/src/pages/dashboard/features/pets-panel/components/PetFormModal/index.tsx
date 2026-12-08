@@ -14,7 +14,6 @@ import type {
     PetSex,
     PetSize,
     PetSpecies,
-    PetStatus,
 } from "../../../../../../entities/pet/model";
 
 type PetFormValues = {
@@ -24,7 +23,6 @@ type PetFormValues = {
     animalSize: PetSize;
     description: string;
     photoUrl: string;
-    status: PetStatus;
     sex: PetSex;
     breed: string;
     petCity: string;
@@ -42,7 +40,6 @@ const initialPetFormValues: PetFormValues = {
     animalSize: "MEDIUM",
     description: "",
     photoUrl: "",
-    status: "AVAILABLE",
     sex: "FEMALE",
     breed: "",
     petCity: "",
@@ -63,7 +60,6 @@ function getInitialValues(pet?: PetDetail): PetFormValues {
         animalSize: pet.animalSize,
         description: pet.description,
         photoUrl: pet.photoUrls[0] ?? "",
-        status: pet.status,
         sex: pet.sex,
         breed: pet.breed,
         petCity: pet.petCity,
@@ -167,7 +163,7 @@ export default function PetFormModal({
         setSubmitError(null);
 
         try {
-            await onSubmit?.({
+            const payload = {
                 name: values.name.trim(),
                 species: values.species,
                 birthDate: values.birthDate,
@@ -177,7 +173,6 @@ export default function PetFormModal({
                     isEditing && pet
                         ? [values.photoUrl.trim(), ...pet.photoUrls.slice(1)]
                         : [values.photoUrl.trim()],
-                status: isEditing ? values.status : "AVAILABLE",
                 sex: values.sex,
                 breed: values.breed.trim(),
                 petCity: values.petCity.trim(),
@@ -186,7 +181,9 @@ export default function PetFormModal({
                 isNeutered: values.isNeutered,
                 isDewormed: values.isDewormed,
                 isMicrochipped: values.isMicrochipped,
-            });
+            };
+
+            await onSubmit?.(payload);
             onClose();
         } catch (error) {
             setSubmitError(
@@ -369,29 +366,6 @@ export default function PetFormModal({
                                 </Checkbox>
                             </div>
                         </fieldset>
-
-                        {isEditing && (
-                            <label className="pet-form-field">
-                                <span>Status</span>
-                                <select
-                                    value={values.status}
-                                    onChange={(event) =>
-                                        updateField(
-                                            "status",
-                                            event.target.value as PetStatus,
-                                        )
-                                    }
-                                >
-                                    <option value="AVAILABLE">
-                                        Disponível
-                                    </option>
-                                    <option value="IN_PROGRESS">
-                                        Em processo
-                                    </option>
-                                    <option value="ADOPTED">Adotado</option>
-                                </select>
-                            </label>
-                        )}
 
                         <label className="pet-form-field pet-form-field-full">
                             <span>Foto (URL)</span>
