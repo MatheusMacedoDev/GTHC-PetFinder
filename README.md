@@ -44,11 +44,14 @@ cp .env.example .env
 pnpm dev
 ```
 
-## Contas de teste
+## Deploy
 
-Após o seed:
+- Backend: https://gthc-petfinder.onrender.com
+- Frontend: https://gthc-petfinder-1.onrender.com/
 
-- Abrigo: `camila@patasfelizes.com`
-- Adotante: `marina.alves@example.com`
+## Credenciais de teste
 
-Senha: `pet12345`
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Abrigo | `camila@patasfelizes.com` | `pet12345` |
+| Adotante | `marina.alves@example.com` | `pet12345` |
